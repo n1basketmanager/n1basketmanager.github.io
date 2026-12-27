@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Privacidad | N1 Basket Manager</title>
+    <script>try{if(localStorage.getItem('bd-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+    <link rel="icon" type="image/svg+xml" href="estilos/estrella.svg" />
+    <link rel="stylesheet" href="base/css/base-diseno.css" />
+    <link rel="stylesheet" href="base/css/marcas/tokens-manager.css" />
+    <link rel="stylesheet" href="estilos/app.css" />
+    <link rel="stylesheet" href="acceso.css" />
+  </head>
+  <body class="app">
+    <header class="appbar">
+      <div class="appbar__in privacidad__barra">
+        <a class="btn btn--soft btn--sm" href="./" data-volver><svg class="icon" aria-hidden="true"><use href="base/css/iconos.svg#i-arrow-left" /></svg>Volver</a>
+        <h1 class="app__titular privacidad__titulo">Privacidad</h1>
+      </div>
+    </header>
+    <main class="privacidad stack stack--lg">
+      <section class="block">
+        <h2 class="app__seccion">Contacto</h2>
+        <div class="card stack privacidad__bloque">
+        <p>N1 Basket Manager es un juego hecho por afición y sin ánimo de lucro. Para ver, corregir o borrar tus datos, o para cualquier duda, escribe a <a href="mailto:n1basketmanager@gmail.com">n1basketmanager@gmail.com</a>. También puedes reclamar ante la <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.</p>
+        </div>
+      </section>
+      <section class="block">
+        <h2 class="app__seccion">Qué guardamos</h2>
+        <div class="card stack privacidad__bloque">
+        <ul class="privacidad__lista">
+          <li><strong>Tu correo.</strong> Para saber que eres tú y, si no entras con Google, mandarte el código. No lo ve ningún otro jugador y no te escribimos para nada más.</li>
+          <li><strong>Si entras con Google, lo que nos da de tu cuenta.</strong> Tu correo, tu nombre y la dirección de tu foto. Solo usamos el correo; lo demás no lo ve ningún otro jugador. No podemos ver tus mensajes, tus contactos ni nada más.</li>
+          <li><strong>Tu nombre de usuario y tu provincia.</strong> Ven tu nombre quienes comparten liga contigo. La provincia decide en qué liga provincial juegas, y quienes están en ella saben que es la tuya.</li>
+          <li><strong>Tus equipos.</strong> Plantillas, fichajes, puntos y ligas, también las privadas de las que te hayan expulsado. Los demás ven el nombre, el escudo y los puntos de tu equipo.</li>
+          <li><strong>Tus sesiones abiertas.</strong> El navegador, la dirección IP y la hora, para mantenerte dentro y limitar la cuenta a 2 dispositivos.</li>
+        </ul>
+        <p>Te pedimos la fecha de nacimiento solo para comprobar que tienes 14 años. No la guardamos.</p>
+        <p>Usamos estos datos porque sin ellos no podrías jugar, y la IP, además, para proteger el juego de abusos. No hay publicidad ni analítica, y no vendemos datos ni los cedemos para otros fines.</p>
+        </div>
+      </section>
+      <section class="block">
+        <h2 class="app__seccion">Cuánto tiempo</h2>
+        <div class="card stack privacidad__bloque">
+        <p>Hasta que borres la cuenta, en «Tu cuenta». Se borran al momento tu correo, tu nombre, lo que nos dio Google, tus sesiones y tus equipos.</p>
+        <p>Si pides un código y no terminas el alta, tu cuenta se borra pasado un día.</p>
+          <p>Los mensajes con los códigos quedan, en los dos casos, en el Gmail desde el que los enviamos. Escríbenos y los borramos también.</p>
+        </div>
+      </section>
+      <section class="block">
+        <h2 class="app__seccion">Quién nos ayuda</h2>
+        <div class="card stack privacidad__bloque">
+        <ul class="privacidad__lista">
+          <li><strong>Supabase</strong> guarda las cuentas y las partidas, en París.</li>
+          <li><strong>Google</strong> envía los correos con el código, desde Gmail, y pone el botón de Google, con el que recibe tu IP al abrir la página de entrada.</li>
+          <li><strong>Cloudflare</strong> comprueba que eres una persona al pedir el código. Para eso mira tu IP y tu navegador.</li>
+          <li><strong>GitHub</strong> sirve la página y recibe tu IP al abrirla.</li>
+        </ul>
+        <p>Son empresas de Estados Unidos y pueden tratar datos allí, con las garantías que exige la ley europea.</p>
+        </div>
+      </section>
+      <section class="block">
+        <h2 class="app__seccion">En tu navegador</h2>
+        <div class="card stack privacidad__bloque">
+        <p>Guardamos tu sesión, tu correo mientras esperas el código, la llave que abre los datos del juego y si prefieres el tema claro u oscuro. Cloudflare y Google pueden usar una cookie durante su comprobación. No hay cookies de seguimiento.</p>
+        </div>
+      </section>
+      <section class="block">
+        <h2 class="app__seccion">Jugadoras y jugadores de la N1</h2>
+        <div class="card stack privacidad__bloque">
+        <p>Los nombres, las fotos, los equipos y las estadísticas son los que publica la Federación Andaluza de Baloncesto. El juego no es de la federación ni tiene relación con ella. Si sales en él y quieres que quitemos tu foto o tus datos, escríbenos.</p>
+        </div>
+      </section>
+      <p>Actualizada el 30 de diciembre de 2026</p>
+    </main>
+    <script>
+      // A donde se estaba, con lo que hubiera a medias; quien llega de fuera, a la entrada
+      document.querySelector('[data-volver]').addEventListener('click', (e) => {
+        if (history.length > 1 && document.referrer.startsWith(document.baseURI)) {
+          e.preventDefault();
+          history.back();
+        }
+      });
+    </script>
+  </body>
+</html>

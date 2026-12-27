@@ -1,0 +1,370 @@
+/* Ligas: la clasificación, el código para invitar y en qué liga está el equipo que se ve. Móvil primero */
+:root {
+  --puesto-ancho: 1ch;
+  --puesto-ancho-diez: 2ch;
+  --puesto-ancho-cien: 3ch;
+  --codigo-separacion: 0.2em;
+  --revisar-ancho-nombre: 8rem;
+  --lista-ancho: 40rem;
+  --titulo-alto: calc(var(--control-h-lg) + 2 * var(--sp-2px));
+}
+
+/* La cuenta, al final de la barra: el selector está dentro de cada página */
+.app__cuenta-enlace {
+  flex: none;
+  margin-inline: auto calc(-1 * var(--sp-10px));
+}
+
+/* Su menú: cada línea se toca con el dedo */
+.app__menu .menu__item {
+  min-height: var(--control-h-lg);
+}
+
+.app__menu .menu__item[aria-current='page'],
+.app__menu .menu__item[aria-current='page'] > .icon {
+  background: var(--accent-soft);
+  color: var(--accent-soft-fg);
+}
+
+/* La base marca el foco solo con el fondo, y aquí ya lo tiene */
+.app__menu .menu__item[aria-current='page']:focus-visible {
+  outline: var(--focus-ring-width) solid var(--border-focus);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.app__menu-tema > .switch {
+  margin-inline-start: auto;
+}
+
+@media (scripting: none) {
+  .app__menu-tema {
+    display: none;
+  }
+}
+
+/* Femenina o Masculina, junto al título de lo que es de una sola competición */
+.page .app__competiciones {
+  margin-inline-start: 0;
+}
+
+.page .app__competiciones .app__liga-resto {
+  display: inline;
+}
+
+.page .app__temporada {
+  display: none;
+}
+
+/* El menú de la cuenta, en la barra, cuando se está en algo suyo */
+.app__cuenta-enlace[aria-current='page'] {
+  background: var(--accent-soft);
+  color: var(--accent-soft-fg);
+}
+
+/* Al hacer un equipo va suelto sobre el título: mide lo que sus dos botones */
+.app__bienvenida > .app__competiciones {
+  align-self: start;
+  justify-self: start;
+}
+
+/* Las listas de Equipos y Ligas: con una sola competición, un renglón no cruza la pantalla entera */
+.app__una {
+  max-width: var(--lista-ancho);
+}
+
+/* Cada competición en Equipos: la jornada, debajo de su nombre; con sitio, a la derecha */
+.app__cabeza-grupo {
+  display: grid;
+  gap: var(--sp-4px);
+}
+
+/* El título, a la misma altura en todas las secciones */
+.app__cabeza-mercado > .app__titular,
+.app__cabeza-mercado > .cluster > .app__titular {
+  min-height: var(--titulo-alto);
+  align-content: center;
+}
+
+@media (min-width: 48rem) {
+  .app__cabeza-grupo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: var(--sp-12px);
+  }
+
+  .page .app__cabeza-mercado > .cluster + .app__competiciones {
+    margin-inline-start: auto;
+  }
+}
+
+.app__fila > .icon {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.app__fila-texto > .badge {
+  justify-self: start;
+}
+
+/* Volver a la lista o al equipo: en su línea, sobre el título */
+.app__volver {
+  justify-self: start;
+  align-self: start;
+  min-height: var(--control-h-lg);
+}
+
+.app__cabeza-pagina {
+  display: grid;
+  gap: var(--sp-8px);
+}
+
+.app__cabeza-pagina > .cluster {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* De qué competición es, a cualquier ancho: ya no lo dice la barra */
+.app .app__liga--fija {
+  display: inline;
+  font-weight: var(--fw-bold);
+}
+
+.app__identidad-texto > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--sp-12px);
+}
+
+.app__identidad-texto > p > a {
+  margin-block: calc(-1 * var(--sp-12px)); /* se toca más alto de lo que se ve */
+  padding-block: var(--sp-12px);
+  color: inherit;
+  font-weight: var(--fw-bold);
+}
+
+/* El nombre del equipo cambia de equipo: con su flecha */
+.app__cambiar {
+  display: inline-block;
+  align-content: center;
+  min-height: var(--objetivo-tactil);
+  color: inherit;
+  text-decoration: none;
+}
+
+.app__cambiar > .icon {
+  vertical-align: middle;
+  color: var(--accent-soft-fg);
+}
+
+.app__pestanas {
+  justify-self: start;
+  align-self: start;
+}
+
+.app__pestanas > a {
+  min-height: var(--control-h-lg);
+}
+
+/* Un nombre largo sin espacios se parte antes que ensanchar la página */
+.app__jornada > strong,
+.app__titular,
+.modal__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Con cuatro secciones, la letra grande del móvil haría que se pisaran */
+.app__nav-movil > .bottomnav__link {
+  font-size: min(var(--t-xs), 3.4vw); /* valores-ok: una cuarta parte del ancho para «Mi equipo» */
+}
+
+/* La clasificación y, desde 64rem, lo demás a su derecha */
+.app__liga-cuerpo {
+  display: grid;
+  align-items: start;
+  gap: var(--sp-24px);
+}
+
+@media (min-width: 64rem) {
+  .app__liga-cuerpo:has(> :nth-child(2)) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+
+.app__puesto-n {
+  flex: none;
+  min-width: var(--puesto-ancho);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  font-weight: var(--fw-extrabold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-none);
+  text-align: center;
+}
+
+/* Hueco para la cifra más ancha: los escudos, en línea */
+.app__clasificacion--diez {
+  --puesto-ancho: var(--puesto-ancho-diez);
+}
+
+.app__clasificacion--cien {
+  --puesto-ancho: var(--puesto-ancho-cien);
+}
+
+/* Entre los primeros y los de alrededor del tuyo */
+.app__puesto--salto {
+  margin-top: var(--sp-16px);
+}
+
+.app__fila.es-propia {
+  border-color: var(--border-accent);
+  background: var(--accent-soft);
+}
+
+/* Mi equipo en la clasificación: el enlace es su nombre, y se toca la fila entera */
+.app__fila:has(.app__fila-enlace) {
+  position: relative;
+}
+
+.app__fila:has(.app__fila-enlace:hover) {
+  border-color: var(--accent-solid);
+}
+
+.app__fila-enlace {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app__fila-enlace::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: '';
+}
+
+.app__fila-enlace > .icon {
+  margin-inline-start: var(--sp-4px);
+  color: var(--text-accent);
+  vertical-align: middle;
+}
+
+.app__puesto.es-propia .app__puesto-n {
+  color: var(--text-accent);
+}
+
+.app__fila-usuario {
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+  line-height: var(--lh-tight);
+  overflow-wrap: anywhere;
+}
+
+/* Elegir a uno de la lista: la fila entera se toca */
+.app__elegible {
+  cursor: pointer;
+}
+
+.app__elegible > input {
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.app__elegible:has(:checked) {
+  border-color: var(--border-accent);
+  background: var(--accent-soft);
+}
+
+.app__insignia {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4px);
+  color: var(--text-accent);
+  font-weight: var(--fw-bold);
+}
+
+.app__codigo,
+.app__codigo-campo {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--codigo-separacion);
+  text-transform: uppercase;
+}
+
+.app__codigo {
+  margin: 0;
+  font-size: var(--t-h1);
+  line-height: var(--lh-tight);
+}
+
+.app__dejar > .btn {
+  min-height: var(--control-h-lg);
+}
+
+@media (min-width: 64rem) {
+  .app__dejar > .btn {
+    min-height: var(--control-h);
+  }
+}
+
+/* El moderador: el nombre y, si no cabe al lado, la elección debajo */
+.app__revisar {
+  flex-wrap: wrap;
+}
+
+.app__revisar > .app__fila-texto {
+  flex-basis: var(--revisar-ancho-nombre);
+}
+
+.app__revisar > .app__segmentos {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+.app__revisar > .app__segmentos > label {
+  min-height: var(--objetivo-tactil);
+}
+
+/* Lo elegido, en verde o en rojo: se repasa de un vistazo antes de guardar (Luismi, 31-12) */
+.app__revisar > .app__segmentos > label:has([value='si']:checked) {
+  background: var(--success-solid);
+  color: var(--success-on-solid);
+  box-shadow: none;
+}
+
+.app__revisar > .app__segmentos > label:has([value='no']:checked) {
+  background: var(--danger-solid);
+  color: var(--danger-on-solid);
+  box-shadow: none;
+}
+
+/* Mi nombre en la clasificación, si hay que cambiarlo: un enlace que se pueda tocar */
+.app__fila-usuario > a {
+  position: relative; /* por encima del enlace de la fila */
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h-lg);
+}
+
+/* Al abandonar una liga: lo que se pierde, solo si también se borra el equipo */
+.app__si-borra,
+.modal:has([value='borrar']:checked) .app__si-conserva {
+  display: none;
+}
+
+.modal:has([value='borrar']:checked) p.app__si-borra {
+  display: block;
+}
+
+.modal:has([value='borrar']:checked) .btn > .app__si-borra {
+  display: inline;
+}
+
+.modal--zonas > .modal__head > .btn--icon,
+.app__modal-form > .modal__head > .btn--icon {
+  flex: none;
+}

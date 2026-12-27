@@ -1,0 +1,172 @@
+/* La puerta de la web publicada: una caja con el rótulo y el paso que toque */
+:root {
+  --acceso-ancho: 24rem; /* valores-ok: medida de la caja */
+  --acceso-rotulo-ancho: 16rem; /* valores-ok: medida del rótulo */
+  --privacidad-ancho: 44rem; /* valores-ok: medida de lectura */
+  --acceso-google-escala: 1.1; /* Google hace el botón de 40 px: así mide 44, como los demás */
+  --acceso-otro-ancho: 8.5rem; /* valores-ok: lo justo para «Enviar otro código» */
+}
+.acceso {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: var(--sp-24px);
+}
+.acceso__caja {
+  width: min(var(--acceso-ancho), 100%);
+}
+.acceso__caja[hidden] {
+  display: none;
+}
+.acceso__caja .input,
+.acceso__caja .select {
+  min-height: var(--control-h-lg);
+  font-size: var(--t-body-lg); /* 16 px o más: con menos, el iPhone amplía la página al escribir */
+}
+.acceso .acceso__estrella {
+  width: var(--sp-64px);
+  height: var(--sp-64px);
+  margin-inline: auto;
+}
+.acceso__titulo {
+  margin: 0;
+}
+.acceso .acceso__rotulo {
+  width: min(var(--acceso-rotulo-ancho), 100%);
+  margin-inline: auto;
+}
+.acceso__paso {
+  margin: 0;
+  font-size: var(--t-h3);
+  text-align: center;
+}
+.acceso__caja .stack .btn--lg {
+  width: 100%;
+}
+.acceso__caja [hidden] {
+  display: none;
+}
+.acceso__caja .acceso__codigo {
+  font-size: var(--t-h2);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em; /* el hueco tras la última cifra, compensado: centrado de verdad */
+  text-align: center;
+}
+/* El botón es de Google, en su marco: en claro siempre, que en oscuro el marco sale con esquinas blancas */
+.acceso__google {
+  min-height: var(--control-h-lg);
+  color-scheme: light;
+}
+.acceso__google > * {
+  width: calc(100% / var(--acceso-google-escala));
+  transform: scale(var(--acceso-google-escala));
+  transform-origin: 0 0;
+}
+.acceso__o {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12px);
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+}
+.acceso__o::before,
+.acceso__o::after {
+  flex: 1;
+  border-top: 1px solid var(--border);
+  content: '';
+}
+.acceso__fecha {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.acceso__fecha-partes {
+  display: grid;
+  grid-template-columns: 3fr 5fr 4fr;
+  gap: var(--sp-8px);
+}
+.acceso__invitacion {
+  margin: 0;
+  font-size: var(--t-body-lg);
+  font-weight: var(--fw-bold);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.acceso__invitacion--no {
+  font-size: var(--t-body);
+  font-weight: var(--fw-regular);
+  color: var(--danger-fg);
+}
+.acceso__enviado {
+  overflow-wrap: anywhere;
+}
+.acceso__otros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--acceso-otro-ancho), 1fr));
+  gap: var(--sp-8px);
+}
+/* Con varios pasos, el rótulo no se mueve de uno a otro: la caja cuelga de arriba en vez de centrarse */
+.acceso--pasos {
+  align-items: start;
+  padding-top: max(var(--sp-24px), 14dvh - var(--sp-24px));
+}
+.acceso--pasos .acceso__titulo {
+  margin-bottom: var(--sp-16px);
+}
+.acceso__otros .btn {
+  padding-inline: var(--sp-8px);
+  font-variant-numeric: tabular-nums;
+}
+.acceso__cargando {
+  margin: 0;
+  text-align: center;
+}
+
+.acceso__fuera {
+  margin: 0;
+  text-align: center;
+}
+.acceso__legal {
+  margin: 0;
+  text-align: center;
+}
+.acceso__legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--objetivo-tactil);
+}
+.privacidad {
+  max-width: var(--privacidad-ancho);
+  margin-inline: auto;
+  padding: var(--sp-24px) var(--sp-16px) var(--sp-48px);
+}
+/* La barra del juego, fija al bajar (Luismi, 31-12), con el ancho del texto */
+.privacidad__barra {
+  max-width: var(--privacidad-ancho);
+  margin-inline: auto;
+}
+.privacidad__barra .btn {
+  min-height: var(--control-h-lg);
+}
+.privacidad__titulo {
+  font-size: var(--t-h1);
+}
+.privacidad a {
+  scroll-margin-top: calc(var(--h-appbar) + var(--sp-16px)); /* con el teclado, que el enlace no quede debajo de la barra */
+}
+.privacidad p {
+  margin: 0;
+}
+.privacidad__bloque {
+  --stack-gap: var(--sp-12px);
+}
+.privacidad__lista {
+  display: grid;
+  gap: var(--sp-12px);
+  margin: 0;
+  padding-inline-start: var(--sp-20px);
+}

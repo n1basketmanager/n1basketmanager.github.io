@@ -1,0 +1,149 @@
+/* La barra de arriba: el nombre del juego y las dos ligas. Móvil primero (320 px). */
+:root {
+  /* El rótulo, siempre en dos líneas (Luismi, 29-12) y lo más grande que deja la barra en una sola fila */
+  --rotulo-ancho-estrecho: 5.25rem; /* valores-ok: medida del rótulo, con la letra del móvil muy grande */
+  --rotulo-ancho-320: 6.25rem; /* valores-ok: medida del rótulo */
+  --rotulo-ancho-360: 8.5rem; /* valores-ok: medida del rótulo */
+  --rotulo-ancho: 9.75rem; /* valores-ok: medida del rótulo */
+  --rotulo-ancho-escritorio: 11.5rem; /* valores-ok: medida del rótulo */
+}
+
+.app .appbar__brand {
+  gap: var(--sp-8px);
+}
+
+/* «N1BASKETMANAGER» con las letras de AND Scout: sin espacios, BASKET en el acento de la liga (Luismi, 29-12) */
+.app__rotulo {
+  display: block;
+  width: var(--rotulo-ancho-estrecho);
+  height: auto;
+}
+
+/* La estrella del juego, del color de la liga (Luismi, 28-12) */
+.app .app__estrella {
+  flex: none;
+  width: var(--sp-20px);
+  height: var(--sp-20px);
+  border-radius: 0;
+  background: var(--accent-fg);
+  mask: url("estrella.svg") center / contain no-repeat;
+}
+
+/* «N1 Basket Manager», las dos ligas y el tema, en una sola fila también a 320 px: en móvil, sin la temporada */
+.app .appbar__in {
+  column-gap: var(--sp-8px);
+}
+
+.app__temporada,
+.app__liga-resto {
+  display: none;
+}
+
+.app__competiciones > a {
+  gap: var(--sp-4px); /* «Masc 26-27» es un solo texto */
+}
+
+/* El tema: el icono es al que se cambia. El botón no suma su relleno al margen de la página */
+.app__tema {
+  flex: none;
+  margin-inline-end: calc(-1 * var(--sp-10px));
+}
+
+:root[data-theme="dark"] .app__tema-luna,
+:root[data-theme="light"] .app__tema-sol {
+  display: none;
+}
+
+@media (min-width: 19.9rem) {
+  .app .app__estrella {
+    width: var(--sp-28px);
+    height: var(--sp-28px);
+  }
+
+  .app__rotulo {
+    width: var(--rotulo-ancho-320);
+  }
+}
+
+@media (min-width: 22.4rem) {
+  .app .app__estrella {
+    width: var(--sp-32px);
+    height: var(--sp-32px);
+  }
+
+  .app__rotulo {
+    width: var(--rotulo-ancho-360);
+  }
+}
+
+@media (min-width: 24.125rem) {
+  .app__rotulo {
+    width: var(--rotulo-ancho);
+  }
+}
+
+@media (min-width: 32rem) {
+  .app__temporada {
+    display: inline;
+  }
+}
+
+@media (min-width: 25.75rem) {
+  .app .appbar__in {
+    column-gap: var(--sp-16px);
+  }
+}
+
+/* Sin JavaScript el botón no haría nada */
+@media (scripting: none) {
+  .app__tema {
+    display: none;
+  }
+}
+
+/* En pantalla ancha el selector queda lejos: el nombre entero, y la liga también en el título de cada pantalla */
+.app__liga {
+  display: none;
+  color: var(--accent-fg);
+}
+
+.app__identidad-texto .app__liga {
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-none);
+}
+
+@media (min-width: 48rem) {
+  .app__liga {
+    display: inline;
+  }
+
+  .app__identidad-texto > p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--sp-12px);
+  }
+}
+
+@media (min-width: 64rem) {
+  .app .app__estrella {
+    width: var(--sp-40px);
+    height: var(--sp-40px);
+  }
+
+  .app__rotulo {
+    width: var(--rotulo-ancho-escritorio);
+  }
+
+  .app__liga-resto {
+    display: inline;
+  }
+
+  .app__competiciones > a {
+    min-height: var(--control-h);
+    padding-inline: var(--sp-12px);
+    font-size: var(--t-sm);
+  }
+}

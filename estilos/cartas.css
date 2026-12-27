@@ -1,0 +1,190 @@
+/* La carta de jugadora en este juego: lo que cambia de la .carta de la base (pie de alto fijo y carta estrecha) */
+
+/* El pie mide lo mismo en todas las cartas, con dato o sin él: dos renglones. Desde 9,75 rem de carta, el precio a la
+   izquierda y el dato a la derecha; más estrecha, el dato va en el segundo renglón, que se guarda aunque no lo haya */
+.carta__pie {
+  display: grid;
+  grid-template-rows: var(--sp-24px) var(--sp-16px);
+  gap: 0;
+}
+
+@container (min-width: 9.75rem) {
+  .carta__pie {
+    display: flex;
+    gap: var(--sp-4px);
+    min-height: calc(var(--sp-8px) + var(--sp-32px));
+  }
+
+  /* Un paso menos, para que un precio de siete cifras deje sitio a «Partido aplazado» */
+  .carta__pie .carta__precio {
+    font-size: var(--t-body);
+  }
+}
+
+@container (min-width: 12.25rem) {
+  .carta__pie .carta__precio {
+    font-size: var(--t-h2);
+  }
+}
+
+/* A 320 px, una por fila: con dos no cabían las cinco cifras */
+@container (max-width: 19rem) {
+  .cartas {
+    --_por-fila: 1;
+  }
+}
+
+/* En una carta muy estrecha, la cifra grande un paso menos (la medalla pisaba su unidad) */
+@container (max-width: 8.5rem) {
+  .carta__cifra {
+    font-size: var(--t-num);
+  }
+}
+
+/* En una carta muy estrecha cada cifra ocupa lo suyo: en cinco columnas iguales se pisaban */
+.carta .carta__datos {
+  grid-auto-columns: auto;
+  justify-content: space-between;
+}
+
+@container (min-width: 8.5rem) {
+  .carta .carta__datos {
+    grid-auto-columns: minmax(0, 1fr);
+    justify-content: normal;
+  }
+}
+
+/* En un móvil estrecho, carta y media por estante: con dos, las cinco cifras se pisaban */
+@container (max-width: 22rem) {
+  .cartas--fila {
+    grid-auto-columns: calc((100% - var(--_hueco)) / 1.5);
+  }
+}
+
+/* El nombre de pila, como los apellidos: el que no cabe entero baja a un renglón que no se ve, en vez de quedar cortado con «…»
+   («Cheick Oumar Lansine»). El lector de pantalla los lee todos */
+.app__pila {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.25em;
+  height: 1lh;
+  overflow: hidden;
+}
+
+.app__pila-nombre {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* En una carta estrecha el nombre cae sobre la foto (pelo o ropa oscura en claro, clara en oscuro): a la altura del apellido
+   la foto se queda en el 30 %. En la ancha cae más abajo y vale la máscara de la base (con la otra, caras sin boca) */
+.carta .carta__foto {
+  mask-image:
+    linear-gradient(to bottom, black 42%, color-mix(in srgb, black 30%, transparent) 60%, transparent 90%),
+    linear-gradient(to left, black 40%, transparent 92%);
+}
+
+@container (min-width: 12.25rem) {
+  .carta .carta__foto {
+    mask-image: linear-gradient(to bottom, black 50%, transparent), linear-gradient(to left, black 40%, transparent 92%); /* valores-ok: máscara, no es un color: negro = se ve */
+  }
+}
+
+/* En oscuro y en la carta ancha, un paso menos de foto a la altura del apellido: sobre una cara o una camiseta clara no llegaba a 4,5 */
+@container (min-width: 12.25rem) {
+  :root[data-theme="dark"] .carta .carta__foto {
+    mask-image: linear-gradient(to bottom, black 50%, color-mix(in srgb, black 36%, transparent) 74%, transparent), linear-gradient(to left, black 40%, transparent 92%); /* valores-ok: máscara, no es un color: negro = se ve */
+  }
+}
+
+/* Sobre el color del equipo, el gris de las etiquetas no llegaba a 4,5 en claro */
+:root[data-theme="light"] .app__mejor .carta__datos dt {
+  color: var(--text);
+}
+
+.app__dato-pie {
+  color: var(--text-muted);
+  font-size: var(--t-label);
+  line-height: var(--lh-tight);
+  white-space: nowrap;
+}
+
+@container (min-width: 9.75rem) {
+  .app__dato-pie {
+    display: grid;
+    flex: none;
+    margin-inline-start: auto;
+    text-align: end;
+  }
+
+  /* Una palabra por renglón */
+  .app__dato-pie--frase {
+    width: min-content;
+    white-space: normal;
+  }
+}
+
+.app__dato-pie > strong {
+  color: var(--text);
+}
+
+.app__dato-pie--exito > strong {
+  color: var(--success-fg);
+}
+
+.app__dato-pie--frase {
+  color: var(--warning-fg);
+}
+
+.app__dato-pie--tuya {
+  color: var(--accent-fg);
+  font-weight: var(--fw-bold);
+}
+
+/* Esta jornada no puntúa: sin color, y el porqué en el pie */
+.carta--apagada {
+  filter: grayscale(1);
+}
+.carta--apagada .carta__foto,
+.carta--apagada .carta__cifra {
+  opacity: 0.55;
+}
+
+.app__dato-pie--peligro > strong {
+  color: var(--danger-fg);
+}
+
+/* Escudos de los clubes: fichas cuadradas blancas en los dos temas (los PNG ya vienen sobre blanco) */
+.carta__escudo:has(img) {
+  background: #ffffff; /* valores-ok: el mismo blanco que el fondo de la imagen, también en oscuro */
+}
+
+/* Un sitio libre en la plantilla: el hueco del álbum, del tamaño de un cromo aunque su fila esté vacía */
+.cartas:has(.app__hueco) {
+  grid-auto-rows: 1fr;
+}
+
+.app__hueco {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--sp-8px);
+  min-height: calc(4 * var(--sp-48px));
+  border: 2px dashed var(--border-control);
+  border-radius: var(--r-xl);
+  color: var(--text-muted);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+}
+
+.app__hueco > .icon {
+  width: var(--sp-32px);
+  height: var(--sp-32px);
+}
+
+a.app__hueco:hover {
+  border-color: var(--accent-solid);
+  background: var(--accent-soft);
+  color: var(--text-accent);
+}

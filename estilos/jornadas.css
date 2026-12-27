@@ -1,0 +1,207 @@
+/* Jornadas: el nombre de la elegida con sus pestañas y, en «La liga», las filas de jugadoras y los marcadores. Móvil primero */
+:root {
+  --marcador-ancho-desde: 17rem; /* valores-ok: medida del marcador */
+}
+
+.app__cabeza-jornada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12px);
+}
+
+.app__jornada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--sp-12px);
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.app__jornada > strong {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--t-h1);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-none);
+}
+
+/* Líderes y precios: uno debajo de otro y, desde 48rem, a la par */
+.app__dos {
+  display: grid;
+  gap: var(--sp-24px);
+}
+
+@media (min-width: 48rem) {
+  .app__dos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.app__cabeza-jornada > .segmented > a {
+  min-height: var(--control-h-lg); /* 44 px: se tocan en móvil */
+}
+
+.app__filas,
+.app__marcadores {
+  display: grid;
+  gap: var(--sp-6px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12px);
+  min-height: var(--control-h-lg);
+  padding: var(--sp-6px) var(--sp-12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  background: var(--surface-raised);
+  color: var(--text);
+  text-decoration: none;
+}
+
+a.app__fila:hover {
+  border-color: var(--border-accent);
+}
+
+.app__fila-texto {
+  display: grid;
+  flex: 1;
+  gap: var(--sp-4px);
+  min-width: 0;
+}
+
+.app__fila-texto > strong {
+  line-height: var(--lh-tight);
+  overflow-wrap: anywhere;
+}
+
+.app__fila .carta__equipo {
+  color: var(--text-muted);
+}
+
+.app__fila-equipo {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* A la derecha, la cifra y debajo de qué es */
+.app__fila-dato {
+  display: grid;
+  flex: none;
+  justify-items: end;
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+  line-height: var(--lh-tight);
+  text-align: end;
+}
+
+/* En los móviles más estrechos, sin escudo: el sitio, para los nombres */
+.app__fila .carta__escudo {
+  display: none;
+}
+
+@media (min-width: 22.4rem) {
+  .app__fila .carta__escudo {
+    display: inline-grid;
+  }
+}
+
+.app__fila-cifra {
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-none);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.app__fila-cifra--sube {
+  color: var(--success-fg);
+}
+
+.app__fila-cifra--baja {
+  color: var(--danger-fg);
+}
+
+.app__marcadores {
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--marcador-ancho-desde), 100%), 1fr));
+}
+
+.app__grupo + .app__grupo {
+  margin-top: var(--sp-16px);
+}
+
+.app__marcador {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  min-width: 0;
+  gap: var(--sp-6px);
+  padding: var(--sp-10px) var(--sp-12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  background: var(--surface-raised);
+}
+
+.app__marcador-nota {
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+}
+
+.app__marcador-lado {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8px);
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+}
+
+.app__marcador-lado.es-ganador {
+  color: var(--text);
+}
+
+.app__marcador-equipo {
+  flex: 1;
+  min-width: 0;
+  line-height: var(--lh-tight); /* el nombre largo, en dos renglones: nunca cortado */
+}
+
+/* Por jugar: los dos equipos se leen igual y, debajo de cada uno, las tuyas */
+.app__marcador--por-jugar {
+  align-content: start;
+}
+
+.app__marcador--por-jugar .app__marcador-equipo {
+  color: var(--text);
+}
+
+.app__marcador-tuyas {
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+}
+
+.app__marcador-lado > strong {
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  line-height: var(--lh-none);
+}
+
+/* En la jornada que abre la liga no hay precios de antes: los líderes, a todo el ancho */
+@media (min-width: 48rem) {
+  .app__dos > .block:only-child {
+    grid-column: 1 / -1;
+  }
+
+  .app__dos > .block:only-child > .app__filas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

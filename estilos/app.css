@@ -1,0 +1,927 @@
+/* Estilos propios del Mánager: solo lo que la base de diseño no trae. Móvil primero (390 px);
+   @media solo para el armazón (qué barra de navegación se ve) y @container para los bloques (N22). */
+
+/* ── Armazón: barra inferior en móvil, enlaces arriba en pantallas anchas ─────────────────── */
+.app__nav-ancha {
+  display: none;
+}
+
+/* Con poco contenido, la barra inferior sigue abajo del todo */
+.app {
+  display: flex;
+  flex-direction: column;
+}
+
+.app > .page {
+  flex: 1;
+}
+
+/* El selector de competición, al final de la barra a cualquier ancho (Luismi, 26-12) */
+.app__competiciones {
+  margin-inline-start: auto;
+}
+
+/* Táctil hasta 64 rem: el segmentado de la base resta su relleno y se quedaba en 40 px */
+.app__competiciones > a,
+.app__cabeza-mercado > .segmented > a {
+  min-height: var(--control-h-lg);
+}
+
+@media (min-width: 64rem) {
+  .app__competiciones > a {
+    min-height: calc(var(--control-h-sm) - 2 * var(--sp-2px));
+  }
+
+  .app__cabeza-mercado > .segmented > a {
+    min-height: var(--control-h);
+  }
+}
+
+@media (min-width: 48rem) {
+  .app__nav-ancha {
+    display: flex;
+  }
+
+  .app__nav-movil {
+    display: none;
+  }
+}
+
+/* ── Titulares: la letra del juego (Barlow Condensed, la marca) ───────────────────────────── */
+.app__titular {
+  font-family: var(--font-display);
+  font-size: var(--t-display);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-none);
+  letter-spacing: var(--tr-normal);
+  overflow-wrap: anywhere;
+}
+
+.app__titular--medio {
+  font-size: var(--t-h1);
+}
+
+.app__titular--largo {
+  font-size: var(--t-h2);
+}
+
+@media (min-width: 48rem) {
+  .app__titular--medio,
+  .app__titular--largo {
+    font-size: var(--t-display);
+  }
+}
+
+.app__seccion {
+  font-family: var(--font-display);
+  font-size: var(--t-h1);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-none);
+  letter-spacing: var(--tr-normal);
+}
+
+.modal--zonas .modal__title,
+.drawer--zonas .modal__title {
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--tr-normal);
+}
+
+.block__head {
+  align-items: center;
+}
+
+/* El título del estante y su «Ver todas», en la misma línea */
+.app__cabeza-estante {
+  flex-wrap: nowrap;
+}
+
+.app__cabeza-estante > .btn {
+  flex: none;
+}
+
+/* ── El bloque de las cifras: tu equipo en Mi equipo, tu caja en el Mercado ───────────────── */
+.app__resumen {
+  display: grid;
+  gap: var(--sp-20px);
+  padding: var(--sp-16px);
+  border: 1px solid var(--accent-soft-hover);
+  border-radius: var(--r-xl);
+  background: var(--accent-soft);
+}
+
+/* En móvil: escudo, nombre y botones en una fila, y la jornada debajo del nombre, a todo lo ancho que queda */
+.app__identidad {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--sp-12px);
+  min-width: 0;
+}
+
+.app__identidad > :first-child {
+  grid-row: 1 / 3;
+}
+
+.app__identidad-texto {
+  display: contents;
+}
+
+.app__identidad-texto > p {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  margin: 0;
+  color: var(--accent-soft-fg);
+  font-size: var(--t-sm);
+}
+
+.app__identidad-botones {
+  display: flex;
+}
+
+.app__numeros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-12px);
+  margin: 0;
+}
+
+.app__numeros dt {
+  color: var(--accent-soft-fg);
+  font-size: var(--t-sm);
+}
+
+.app__numeros dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--sp-6px);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--t-num);
+  font-weight: var(--fw-extrabold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-tight);
+  white-space: nowrap;
+}
+
+.app__numeros--3 {
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  column-gap: var(--sp-28px);
+}
+
+.app__numeros--3 dd {
+  font-size: var(--t-h2);
+}
+
+.app__cambio {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--t-xs);
+  font-weight: var(--fw-semibold);
+}
+
+.app__cambio--sube {
+  color: var(--success-fg);
+}
+
+.app__cambio--baja {
+  color: var(--danger-fg);
+}
+
+@container (min-width: 30rem) {
+  .app__resumen {
+    padding: var(--sp-20px) var(--sp-24px);
+  }
+
+  .app__identidad {
+    display: flex;
+    gap: var(--sp-12px);
+  }
+
+  .app__identidad-texto {
+    display: block;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .app__identidad-texto > p {
+    margin-top: var(--sp-4px);
+  }
+
+  .app__numeros--4 {
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+  }
+
+  .app__numeros--3,
+  .app__numeros--4 {
+    column-gap: var(--sp-32px);
+  }
+
+  .app__numeros--3 dd {
+    font-size: var(--t-num);
+  }
+}
+
+/* A 320 px: sin partir el nombre ni salirse del bloque un bróker de siete cifras */
+@container (max-width: 19rem) {
+  :where(.app__identidad) .app__titular {
+    font-size: var(--t-h2);
+  }
+
+  .app__titular--medio,
+  .app__titular--largo {
+    font-size: var(--t-body-lg);
+  }
+
+  .app__numeros dd {
+    font-size: var(--t-h2);
+  }
+}
+
+/* 72 y no 60: con un nombre de 30 letras, más estrecho lo partía en tres líneas */
+@container (min-width: 72rem) {
+  .app__resumen:has(> .app__identidad) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--sp-32px);
+  }
+
+  /* Los botones, pegados al nombre */
+  .app__identidad-texto {
+    flex: 0 1 auto;
+  }
+}
+
+/* Sin escudo ni nombre (Mercado), el bloque mide lo que sus cifras: en ancho quedaba medio vacío */
+@container (min-width: 48rem) {
+  .app__resumen:not(:has(> .app__identidad)) {
+    width: fit-content;
+  }
+}
+
+/* ── Mercado: título, ayuda y pestañas ────────────────────────────────────────────────────── */
+.app__cabeza-mercado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12px);
+}
+
+/* Tus cifras: debajo del título y las pestañas; en pantalla ancha, entre los dos */
+.app__cabeza-mercado > .grid-host {
+  flex: 1 0 100%;
+}
+
+/* En móvil, el aviso debajo del título y del selector; con sitio, pegado al título */
+.app__cabeza-mercado > .badge,
+.app__cabeza-mercado > .badge ~ .segmented:not(.app__competiciones),
+.app__cabeza-mercado > .badge ~ .grid-host {
+  order: 1;
+}
+
+@media (min-width: 48rem) {
+  .app__cabeza-mercado > .badge {
+    order: 0;
+    margin-inline-end: auto;
+  }
+}
+
+/* 68 y no 64: a 1024 px las cifras pisaban las pestañas */
+@media (min-width: 68rem) {
+  .app__cabeza-mercado {
+    gap: var(--sp-24px);
+  }
+
+  .app__cabeza-mercado > .grid-host {
+    flex: 1 1 0;
+    order: 1;
+  }
+
+  .app__cabeza-mercado > .segmented,
+  .app__cabeza-mercado > .badge ~ .segmented:not(.app__competiciones) {
+    order: 2;
+  }
+
+  .app__cabeza-mercado .app__resumen {
+    width: fit-content;
+  }
+}
+
+/* Abrir el cajón, los filtros puestos y cuántas salen */
+.app__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-8px);
+}
+
+.app__cuenta {
+  order: 1;
+  margin-inline-start: auto;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--t-sm);
+  font-weight: var(--fw-medium);
+}
+
+/* En móvil, los filtros puestos van en su línea, debajo del botón y de la cuenta */
+.app__puestos {
+  flex: 1 0 100%;
+  order: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app__puestos > li {
+  min-width: 0;
+}
+
+.app__chip {
+  max-width: 100%;
+  text-decoration: none;
+}
+
+.app__chip-texto {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 48rem) {
+  .app__puestos {
+    flex: 1;
+    order: 0;
+  }
+}
+
+.app__segmentos {
+  display: flex;
+}
+
+.app__segmentos > label {
+  flex: 1;
+  justify-content: center;
+}
+
+.app__pagable {
+  min-height: var(--objetivo-tactil);
+}
+
+.app__pie-cajon {
+  justify-content: space-between;
+}
+
+.app__paginas {
+  justify-content: center;
+}
+
+/* En el móvil, 16 px o más al escribir: con menos, el iPhone amplía la página */
+.field .input,
+.field .select {
+  font-size: var(--t-body-lg);
+}
+
+@media (min-width: 64rem) {
+  .field .input,
+  .field .select {
+    font-size: var(--t-sm);
+  }
+}
+
+/* ── Ficha de una jugadora ────────────────────────────────────────────────────────────────── */
+.app__ficha {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-16px);
+}
+
+.app__mejor .carta__datos {
+  padding-top: var(--sp-12px);
+}
+
+.app__ficha .carta__datos {
+  padding-block: var(--sp-12px);
+  border-block: 1px solid var(--border);
+}
+
+.app__ficha .carta__datos dd,
+.app__mejor .carta__datos dd {
+  font-size: var(--t-h2);
+}
+
+/* En la ficha, el club entero, en dos líneas si hace falta */
+.carta-ficha .carta__club {
+  white-space: normal;
+}
+
+.app__ficha-titulo {
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+}
+
+.app__notas {
+  display: grid;
+  gap: var(--sp-4px);
+  margin: 0;
+  padding: 0;
+  font-size: var(--t-sm);
+  list-style: none;
+}
+
+.app__umbrales {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-8px);
+  margin: 0;
+  text-align: center;
+}
+
+.app__umbral {
+  padding: var(--sp-10px);
+  border-radius: var(--r-lg);
+  background: var(--surface-hover);
+}
+
+.app__umbral--baja {
+  background: var(--danger-soft);
+}
+
+.app__umbral--sube {
+  background: var(--success-soft);
+}
+
+.app__umbral dt {
+  font-size: var(--t-xs);
+}
+
+.app__umbral--baja dt {
+  color: var(--danger-fg);
+}
+
+.app__umbral--sube dt {
+  color: var(--success-fg);
+}
+
+.app__umbral dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--t-num);
+  font-weight: var(--fw-extrabold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-tight);
+}
+
+.app__prevision {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8px);
+  margin: 0;
+  font-size: var(--t-sm);
+}
+
+.app__prevision strong {
+  white-space: nowrap;
+}
+
+/* Por qué no se puede fichar o vender: donde iría el botón */
+.app__pie-motivo {
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app__pie-motivo > p {
+  margin: 0;
+  font-size: var(--t-sm);
+}
+
+.app__pie-motivo > .btn {
+  flex: none;
+}
+
+.app__bonus {
+  display: grid;
+  gap: var(--sp-8px);
+  margin: 0;
+}
+
+.app__bonus > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-12px);
+}
+
+.app__bonus > .app__bonus-total {
+  padding-top: var(--sp-8px);
+  border-top: 1px solid var(--border);
+  font-weight: var(--fw-bold);
+}
+
+.app__bonus dd {
+  margin: 0;
+  font-weight: var(--fw-bold);
+}
+
+.app__medalla {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-10px);
+}
+
+/* Tu mejor carta: a todo el ancho, del color de su equipo; al tocarla, su ficha en Jornadas */
+.app__mejor {
+  --_color: var(--cat-solid, var(--neutral-solid));
+
+  display: grid;
+  gap: var(--sp-16px);
+  align-items: center;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--_color) 36%, var(--surface-raised)), var(--surface-raised) 60%);
+  color: var(--text);
+  text-decoration: none;
+}
+
+@container (min-width: 48rem) {
+  .app__mejor {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app__mejor .carta__datos {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* Foto pequeña de una fila */
+.app__fila-foto {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--sp-40px);
+  height: var(--sp-40px);
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--surface-subtle);
+  font-weight: var(--fw-bold);
+}
+
+.app__fila-foto > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Cómo leer las cartas */
+.app__leyenda {
+  display: grid;
+  gap: var(--sp-16px);
+  margin: 0;
+}
+
+.app__leyenda dt {
+  font-weight: var(--fw-semibold);
+}
+
+.app__leyenda dd {
+  margin: var(--sp-2px) 0 0;
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+}
+
+/* ── Táctil: hasta 64 rem los controles miden 44 px (N22); en ancho, los tamaños de la base ─── */
+.app {
+  --control-h-sm: var(--control-h-lg);
+  --control-h: var(--control-h-lg);
+}
+
+@media (min-width: 64rem) {
+  .app {
+    --control-h-sm: var(--sp-32px);
+    --control-h: var(--sp-40px);
+  }
+}
+
+/* Enlaces que se pulsan (barra, semanas, páginas): altura táctil */
+.app__enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h-lg);
+}
+
+.app__escudo {
+  --crest: var(--sp-80px);
+
+  clip-path: polygon(50% 0, 100% 14%, 100% 58%, 50% 100%, 0 58%, 0 14%);
+  border-radius: 0;
+  font-size: var(--t-h2);
+}
+
+/* ── Escudos del equipo: blasones con los dos colores que se eligen y una línea oscura entre ellos ─────
+   Sin el pentágono ni el fondo del escudo de la base: el dibujo es el escudo. Los gruesos van en unidades del dibujo (72 de lado). */
+:root {
+  --blason-tinta: #111113; /* valores-ok: tinta fija del escudo, la misma en claro y en oscuro */
+  --blason-luz: #ffffff; /* valores-ok: con lo que se aclara el principal si no hay segundo color */
+  --blason-brillo: 35%;
+  --blason-linea: 8%; /* lo que lleva del color principal: con más, baja de 3:1 (ámbar con morado) */
+  --blason-linea-oscuro: 60%; /* el contorno en oscuro: si no, se pierde en el fondo */
+  --blason-grueso-contorno: 5;
+  --blason-grueso-linea: 3;
+  --blason-grueso-costura: 2.4;
+  --blason-lado-md: calc(var(--sp-32px) + var(--sp-4px));
+  --blason-lado-lg: calc(var(--sp-56px) + var(--sp-4px));
+  --blason-lado-xl: calc(var(--sp-80px) + var(--sp-4px));
+  --blason-opcion-lado: var(--sp-40px);
+}
+
+.app__blason {
+  display: inline-grid;
+  flex: none;
+  width: var(--blason-lado-lg);
+  height: var(--blason-lado-lg);
+}
+
+.app__blason--md {
+  width: var(--blason-lado-md);
+  height: var(--blason-lado-md);
+}
+
+.app__blason--xl {
+  width: var(--blason-lado-xl);
+  height: var(--blason-lado-xl);
+}
+
+.app__blason-tinta {
+  fill: none;
+  stroke: color-mix(in srgb, var(--user, var(--accent-solid)) var(--blason-linea), var(--blason-tinta));
+  stroke-width: var(--blason-grueso-linea);
+}
+
+.app__blason-tinta--a {
+  fill: var(--user, var(--accent-solid));
+  stroke: none;
+}
+
+/* El segundo color del equipo (--user2, que pone el JS desde data-color2); sin él, el principal aclarado */
+.app__blason-tinta--c {
+  fill: var(--user2, color-mix(in srgb, var(--user, var(--accent-solid)) var(--blason-brillo), var(--blason-luz)));
+  stroke: none;
+}
+
+.app__blason-tinta--f {
+  stroke-width: var(--blason-grueso-costura);
+}
+
+.app__blason-tinta--o {
+  stroke: light-dark(
+    color-mix(in srgb, var(--user, var(--accent-solid)) var(--blason-linea), var(--blason-tinta)),
+    color-mix(in srgb, var(--user, var(--accent-solid)) var(--blason-linea-oscuro), var(--blason-tinta))
+  );
+  stroke-width: var(--blason-grueso-contorno);
+  stroke-linejoin: round;
+}
+
+.app__modal-form {
+  display: contents;
+}
+
+.app__bienvenida {
+  width: 100%;
+  max-width: var(--w-modal);
+  margin-inline: auto;
+}
+
+/* ── Plantillas de arranque: tres tarjetas, una debajo de otra; en ancho, en fila ─────────── */
+/* Las tres propuestas: en columna, y en fila cuando caben las tres (con dos y una suelta no se comparan). La
+   consulta va contra la página: la lista no puede consultarse a sí misma. */
+
+.app__propuestas {
+  display: grid;
+  gap: var(--sp-16px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 60 y no 64: con la barra de desplazamiento, una pantalla de 1024 px se queda sin las tres */
+@media (min-width: 60rem) {
+  .app__propuestas {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+}
+
+.app__propuesta {
+  height: 100%;
+}
+
+/* Elegirla o barajar solo esa: el primero ocupa lo que sobra */
+.app__elegir {
+  display: flex;
+  gap: var(--sp-8px);
+  margin-top: auto;
+}
+
+.app__elegir > .btn:first-child {
+  flex: 1;
+}
+
+/* El nombre de la columna de cifras, sobre ellas */
+.app__columna {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+  text-align: end;
+}
+
+/* Título y «Fichar en Mercado», que en móvil va debajo, a todo el ancho */
+.app__equipo-cabeza {
+  --cluster-gap: var(--sp-16px);
+}
+
+.app__equipo-cabeza > .app__titular {
+  flex: 1 1 0;
+}
+
+.app__fichar {
+  flex: 1 0 100%;
+}
+
+@media (min-width: 48rem) {
+  .app__fichar {
+    flex: none;
+  }
+}
+
+/* Las 10 jugadoras de una propuesta: escudo, nombre y media, una por línea. */
+.app__elegidas {
+  display: grid;
+  gap: var(--sp-4px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app__elegida {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8px);
+  min-width: 0;
+}
+
+/* El que no cabe junto a los dos precios (360 y 1024 px) sigue en otro renglón: nunca se corta */
+.app__elegida-nombre {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: var(--lh-tight);
+}
+
+.app__elegida-media {
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.app__cifras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-8px);
+  margin: 0;
+}
+
+/* La cifra que define la plantilla, en su fila: su etiqueta es larga */
+.app__cifra-propia {
+  grid-column: 1 / -1;
+}
+
+.app__cifras dt {
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+}
+
+.app__cifras dd {
+  margin: 0;
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Estreno de la plantilla (Mi equipo): las cartas entran una tras otra ─────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .app__estreno .carta--revela {
+    animation: none;
+  }
+}
+
+.app__estreno > :nth-child(2) > .carta { --carta-orden: 1; }
+.app__estreno > :nth-child(3) > .carta { --carta-orden: 2; }
+.app__estreno > :nth-child(4) > .carta { --carta-orden: 3; }
+.app__estreno > :nth-child(5) > .carta { --carta-orden: 4; }
+.app__estreno > :nth-child(6) > .carta { --carta-orden: 5; }
+.app__estreno > :nth-child(7) > .carta { --carta-orden: 6; }
+.app__estreno > :nth-child(8) > .carta { --carta-orden: 7; }
+.app__estreno > :nth-child(9) > .carta { --carta-orden: 8; }
+.app__estreno > :nth-child(10) > .carta { --carta-orden: 9; }
+
+/* ── Jugar la semana: texto y botón grande ─────────────────────────────────────────────────── */
+.app__jugar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12px);
+  border-color: var(--border-accent);
+}
+
+/* Al bajar sola hasta las cartas, el título queda debajo de la barra de la app, no detrás */
+.block:has(> .app__estreno) {
+  scroll-margin-top: calc(var(--h-appbar) + var(--sp-16px));
+}
+
+/* ── Tira de semanas (Jornadas): se desliza en móvil ──────────────────────────────────────── */
+.app__tira-lista {
+  display: flex;
+  gap: var(--sp-6px);
+  margin: 0;
+  padding: 0 0 var(--sp-8px);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x proximity;
+}
+
+.app__tira-semana {
+  display: grid;
+  justify-items: center;
+  min-width: var(--sp-64px);
+  min-height: var(--control-h-lg);
+  padding: var(--sp-6px) var(--sp-8px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  color: var(--text-muted);
+  font-size: var(--t-xs);
+  white-space: nowrap;
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+.app__tira-semana--jugada {
+  border-color: var(--border);
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.app__tira-semana--proxima {
+  border-color: var(--border-accent);
+  color: var(--text-accent);
+}
+
+.app__tira-semana[aria-current="page"] {
+  border-color: var(--accent-solid);
+  background: var(--accent-solid);
+  color: var(--accent-on-solid);
+}
+
+.app__tira-n {
+  font-weight: var(--fw-bold);
+  font-size: var(--t-sm);
+}
+
+/* ── Guía: puntos de avance y claves ───────────────────────────────────────────────────────── */
+/* En el pie, a la izquierda de los botones */
+.app__paso {
+  display: flex;
+  align-items: center;
+  margin: 0 auto 0 0;
+}
+
+.app__puntos-guia {
+  display: inline-flex;
+  gap: var(--sp-4px);
+}
+
+.app__punto {
+  width: var(--sp-6px);
+  height: var(--sp-6px);
+  border-radius: var(--r-pill);
+  background: var(--border);
+}
+
+.app__punto.es-activa {
+  width: var(--sp-20px);
+  background: var(--accent-solid);
+}
+
+.app__claves {
+  display: grid;
+  gap: var(--sp-6px);
+  margin: 0;
+  padding-inline-start: var(--sp-28px);
+}
+
+/* Los botones de un estado vacío, centrados como su texto */
+.app__acciones-vacio {
+  justify-content: center;
+}

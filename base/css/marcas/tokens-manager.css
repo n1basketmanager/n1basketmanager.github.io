@@ -1,0 +1,56 @@
+/* GENERADO por scripts/tokens.mjs desde marcas/manager.json — no editar a mano (npm run tokens).
+   Mánager N1. Se carga DESPUÉS de tokens.css. */
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fuentes/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fuentes/barlow-condensed-latin-800-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --brand-primary: var(--accent-solid);
+  --brand-on-primary: var(--accent-on-solid);
+  --brand-secondary: var(--neutral-solid);
+  --font-display: "Barlow Condensed", "Inter", system-ui, sans-serif;
+}
+
+/* Acento de la marca, salvo que el usuario elija otro con data-accent. */
+:root:not([data-accent]) {
+  --accent-1: var(--violet-1);
+  --accent-2: var(--violet-2);
+  --accent-3: var(--violet-3);
+  --accent-4: var(--violet-4);
+  --accent-5: var(--violet-5);
+  --accent-6: var(--violet-6);
+  --accent-7: var(--violet-7);
+  --accent-8: var(--violet-8);
+  --accent-9: var(--violet-9);
+  --accent-10: var(--violet-10);
+  --accent-11: var(--violet-11);
+  --accent-12: var(--violet-12);
+  --accent-solid: var(--violet-solid);
+  --accent-solid-hover: var(--violet-solid-hover);
+  --accent-solid-active: var(--violet-solid-active);
+  --accent-on-solid: var(--violet-on-solid);
+  --accent-fg: var(--violet-fg);
+  --text-accent: var(--accent-fg);
+  --text-link: var(--accent-fg);
+  --border-focus: var(--accent-fg);
+  --border-accent: var(--accent-8);
+  --icon-accent: var(--accent-fg);
+  --accent-soft: var(--accent-3);
+  --accent-soft-hover: var(--accent-4);
+  --accent-soft-fg: var(--accent-fg);
+}

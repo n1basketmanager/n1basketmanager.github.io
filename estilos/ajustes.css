@@ -1,0 +1,173 @@
+/* Nombre, escudo y colores del equipo: en los ajustes y al crearlo. Todo a la vista, sin desplazar (Luismi, 28-12) */
+
+/* Casi toda la altura de la pantalla: en un portátil, con el 85 % no cabía */
+.app__modal-ajustes {
+  max-height: calc(100% - 2 * var(--sp-16px));
+}
+
+.app__ajustes {
+  --stack-gap: var(--sp-12px);
+}
+
+/* El escudo como va quedando y, a su lado, el nombre */
+.app__identificar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-16px);
+}
+
+/* Los dos colores, en filas de cinco: en móvil, uno debajo del otro y con las columnas de los escudos (44 px para el dedo:
+   más estrechas, se marcaba la de al lado); desde 40 rem, uno al lado del otro */
+.app__colores {
+  display: grid;
+  gap: var(--sp-8px);
+}
+
+.app__colores .swatch-picker {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--sp-6px) var(--sp-8px);
+}
+
+.app__colores .swatch-picker > input {
+  position: relative;
+  width: 100%;
+}
+
+/* El que ya es principal: no se puede repetir */
+.app__colores .swatch-picker > input:disabled {
+  background: linear-gradient(to top right, transparent 48%, var(--text-disabled) 48% 52%, transparent 52%), var(--surface-disabled);
+  cursor: not-allowed;
+}
+
+/* Con el teclado, el elegido y enfocado lleva los dos anillos: el blanco de elegido y, por fuera, el del foco */
+.app__colores .swatch-picker > input:focus-visible {
+  z-index: var(--z-raise); /* por encima de las de al lado, que lo tapaban */
+  outline: var(--focus-ring-width) solid var(--border-focus);
+  outline-offset: calc(2 * var(--focus-ring-offset));
+}
+
+.app__colores .swatch-picker > input:checked:focus-visible {
+  box-shadow: 0 0 0 var(--focus-ring-offset) var(--surface-page), 0 0 0 calc(2 * var(--focus-ring-offset)) var(--text);
+}
+
+@media (min-width: 40rem) {
+  /* Lo justo para que quepan dos veces cinco muestras de 44 px */
+  .app__modal-ajustes,
+  .app__bienvenida {
+    --w-modal: 34rem; /* valores-ok: el ancho del modal de la base más 2 rem, solo aquí */
+  }
+
+  .app__colores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-16px);
+  }
+
+  .app__colores .swatch-picker {
+    grid-template-columns: repeat(5, var(--control-h-sm));
+    gap: var(--sp-4px);
+  }
+}
+
+@media (min-width: 64rem) {
+  .app__colores .swatch-picker {
+    gap: var(--sp-6px);
+  }
+}
+
+.app__sin-marco {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Elegir escudo: botones dibujados (radios ocultos), 5 por fila (en el modal y en la bienvenida,
+   que miden lo mismo a cualquier ancho) */
+.app__blason-opciones {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--sp-8px);
+}
+
+.app__blason-opcion {
+  display: grid;
+  place-items: center;
+  min-height: var(--control-h-lg);
+  padding: var(--sp-4px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  background: var(--surface-raised);
+  cursor: pointer;
+}
+
+.app__blason-opcion svg {
+  width: 100%;
+  max-width: var(--blason-opcion-lado);
+  aspect-ratio: 1;
+}
+
+.app__blason-opcion:has(:checked) {
+  border-color: var(--text);
+  outline: var(--focus-ring-width) solid var(--text);
+}
+
+.app__blason-opcion:has(:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--border-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Empezar de nuevo: al final de los ajustes, aparte */
+.app__zona {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12px);
+  padding-top: var(--sp-12px);
+  border-top: 1px solid var(--border);
+}
+
+.app__zona p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+}
+
+.app__zona > .btn {
+  flex: none;
+}
+
+/* ── Mi equipo: partidos de tus jugadoras que no puntúan ───────────────────────────────────── */
+.app__sin-puntuar {
+  display: grid;
+  gap: var(--sp-8px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app__sin-puntuar-partido {
+  display: grid;
+  gap: var(--sp-8px);
+}
+
+.app__sin-puntuar-partido > p {
+  margin: 0;
+}
+
+.app__sin-puntuar-equipos {
+  display: grid;
+  gap: var(--sp-4px);
+}
+
+.app__sin-puntuar-equipos .app__marcador-equipo {
+  color: var(--text);
+}
+
+.app__sin-puntuar-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-8px);
+}

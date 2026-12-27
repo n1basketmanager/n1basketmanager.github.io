@@ -1,0 +1,406 @@
+/* ── Carta de jugadora (1.19) ─────────────────────────────────────────
+   Para juegos y escaparates: la jugadora como cromo. La carta entera es un enlace o un botón que abre su ficha
+   (.carta-ficha dentro de un modal); también vale quieta (<article>). El color del equipo llega por categoría
+   (data-cat="teal") o elegido por el usuario (data-color → --user) y tiñe la mitad de arriba; el borde es la medalla
+   (--oro / --plata / --bronce) o, con --propia, el acento sobre un fondo gris.
+   Piezas, en orden: cabeza (cifra con su unidad y chapas), foto o monograma, nombre y apellidos, equipo con su escudo,
+   datos (hasta cinco) y pie (precio con su tendencia). Una línea por pieza y chapas que no empujan: todas miden lo mismo.
+   Compacta de serie (dos por fila en un móvil); desde 11 rem de carta, cifras mayores. */
+.carta {
+  --_color: var(--user, var(--cat-solid, var(--neutral-solid)));
+  --_nivel: var(--neutral-8);
+  --_fondo: var(--surface-raised);
+  --_foto-alto: calc(3 * var(--sp-48px));
+
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8px);
+  width: 100%;
+  min-width: 0;
+  padding: var(--sp-10px);
+  overflow: hidden;
+  border: 2px solid var(--_nivel);
+  border-radius: var(--r-xl);
+  background: linear-gradient(170deg, color-mix(in srgb, var(--_color) 42%, var(--_fondo)), var(--_fondo) 56%);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+.carta--oro {
+  --_nivel: var(--cat-amber-solid);
+}
+.carta--bronce {
+  --_nivel: var(--cat-brown-solid);
+}
+/* La que ya es tuya, entre las demás: el acento rodea la carta y el fondo es gris */
+.carta--propia {
+  --_nivel: var(--accent-solid);
+  --_fondo: var(--surface-pressed);
+
+  box-shadow: 0 0 0 1px var(--accent-solid), var(--shadow-md);
+}
+a.carta,
+button.carta {
+  cursor: pointer;
+  transition:
+    translate var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
+}
+@media (any-hover: hover) {
+  a.carta:hover,
+  button.carta:hover {
+    translate: 0 calc(-1 * var(--sp-2px));
+    box-shadow: var(--shadow-xl);
+  }
+}
+.carta__cabeza {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+}
+.carta__cifra {
+  font-family: var(--font-display);
+  font-size: var(--t-num-lg);
+  font-weight: var(--fw-extrabold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-none);
+  white-space: nowrap;
+}
+.carta__unidad {
+  margin-inline-start: 0.15em;
+  font-size: 0.42em;
+}
+.carta__chapas {
+  position: absolute;
+  inset: 0 0 auto auto;
+  display: grid;
+  justify-items: end;
+  gap: var(--sp-20px); /* la segunda chapa, por debajo de la cifra: en una carta estrecha la pisaba */
+}
+.carta__chapa {
+  padding: var(--sp-1px) var(--sp-8px);
+  border-radius: var(--r-pill);
+  background: var(--surface-hover);
+  color: var(--text);
+  font-size: var(--t-label);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+}
+.carta__chapa--oro {
+  background: var(--cat-amber-soft);
+  color: var(--cat-amber-fg);
+}
+.carta__chapa--bronce {
+  background: var(--cat-brown-soft);
+  color: var(--cat-brown-fg);
+}
+.carta__chapa--exito {
+  background: var(--success-soft);
+  color: var(--success-fg);
+}
+.carta__chapa--aviso {
+  background: var(--warning-soft);
+  color: var(--warning-fg);
+}
+.carta__chapa--peligro {
+  background: var(--danger-soft);
+  color: var(--danger-fg);
+}
+/* Foto: arriba a la derecha, fundida hacia abajo y hacia la izquierda, debajo del texto (isolation de la carta) */
+.carta__foto {
+  position: absolute;
+  inset: 0 0 auto auto;
+  z-index: -1; /* valores-ok: capa local de la carta, debajo de su texto (isolation) */
+  width: 64%;
+  height: var(--_foto-alto);
+  object-fit: cover;
+  object-position: center top;
+  mask-image:
+    linear-gradient(to bottom, black 50%, transparent),
+    linear-gradient(to left, black 40%, transparent 92%); /* la unidad de la cifra se lee también sobre una foto clara */
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.carta__monograma {
+  position: absolute;
+  inset: var(--sp-24px) var(--sp-12px) auto auto;
+  z-index: -1; /* valores-ok: capa local de la carta, debajo de su texto (isolation) */
+  color: color-mix(in srgb, var(--_color) 55%, transparent);
+  font-family: var(--font-display);
+  font-size: var(--sp-64px);
+  font-weight: var(--fw-extrabold);
+  line-height: 1;
+  pointer-events: none;
+}
+.carta__nombre {
+  margin: var(--sp-20px) 0 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: var(--t-sm);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Apellidos: los dos si caben en una línea; si no, el segundo baja a una segunda línea que no se ve
+   (alto de una línea) y queda el primero, recortado si hace falta. El lector de pantalla los lee los dos. */
+.carta__apellidos {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.25em;
+  height: 1lh;
+  overflow: hidden; /* recorte deliberado en vertical: un producto que mida con kit revisar-ui pone .carta__apellidos en «ignorar» */
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  font-weight: var(--fw-extrabold);
+  text-transform: uppercase;
+}
+.carta__apellido {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.carta__equipo {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6px);
+  margin: 0;
+  min-width: 0;
+  color: color-mix(in srgb, var(--text) 82%, transparent);
+  font-size: var(--t-xs);
+  line-height: var(--lh-tight);
+}
+.carta__club {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.carta__escudo {
+  display: inline-grid;
+  overflow: hidden;
+  place-items: center;
+  flex: none;
+  width: var(--sp-24px);
+  height: var(--sp-24px);
+  border-radius: var(--r-xs);
+  background: var(--user, var(--cat-solid, var(--neutral-solid)));
+  color: var(--user-on, var(--cat-on-solid, var(--neutral-on-solid)));
+  font-size: var(--t-label);
+  font-weight: var(--fw-bold);
+}
+/* Escudo de verdad: la imagen entera, sin recortar, sobre fondo neutro. */
+.carta__escudo:has(img) {
+  background: var(--surface-subtle);
+}
+.carta__escudo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.carta__datos {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding-top: var(--sp-8px);
+  border-top: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.carta__datos dt {
+  color: var(--text-muted);
+  font-size: var(--t-label);
+}
+.carta__datos dd {
+  margin: 0;
+  font-family: var(--font-display); /* estrecha: cinco cifras caben sin pegarse */
+  font-size: var(--t-sm);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+.carta__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-6px);
+  min-width: 0;
+  margin-top: auto;
+  padding-top: var(--sp-8px);
+  border-top: 1px solid var(--border);
+  font-size: var(--t-xs);
+}
+/* Precio con el icono de su tendencia delante (sube, baja o sigue igual), con texto para el lector de pantalla */
+.carta__precio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4px);
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: var(--fw-extrabold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.carta__tendencia {
+  display: inline-flex;
+  color: var(--text);
+}
+.carta__tendencia--sube {
+  color: var(--success-fg);
+}
+.carta__tendencia--baja {
+  color: var(--danger-fg);
+}
+/* «Tuya»: en la carta compacta, solo la marca (el texto queda para el lector de pantalla) */
+.carta__propia {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4px);
+  color: var(--text-accent);
+  font-weight: var(--fw-semibold);
+}
+.carta__propia > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@container (min-width: 11rem) {
+  .carta__cifra {
+    font-size: var(--t-display);
+  }
+  .carta__monograma {
+    font-size: var(--sp-80px);
+  }
+  .carta__chapas {
+    gap: var(--sp-4px);
+  }
+  .carta__datos dd {
+    font-size: var(--t-h3);
+  }
+  .carta__pie .carta__precio {
+    gap: var(--sp-6px);
+    font-size: var(--t-h2);
+  }
+  .carta__propia > span {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+}
+
+/* Ficha: lo de la carta, abierto en un modal o en una tarjeta. Foto a la izquierda; cifra, club y lo que toque, a la derecha. */
+.carta-ficha {
+  display: grid;
+  grid-template-columns: calc(2 * var(--sp-56px)) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-16px);
+}
+.carta-ficha__foto {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1.1;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--cat-soft, var(--surface-subtle));
+  color: var(--cat-fg, var(--text-muted));
+  font-family: var(--font-display);
+  font-size: var(--t-display);
+  font-weight: var(--fw-extrabold);
+}
+.carta-ficha__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.carta-ficha__texto {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-6px);
+  min-width: 0;
+}
+.carta-ficha .carta__cifra {
+  font-size: var(--t-display);
+}
+.carta-ficha .carta__equipo {
+  max-width: 100%;
+}
+
+.carta--revela {
+  animation: carta-revela var(--dur-slow) var(--ease) both;
+  animation-delay: calc(var(--carta-orden, 0) * var(--dur-slow));
+}
+@keyframes carta-revela {
+  from {
+    opacity: 0;
+    transform: rotateY(80deg) scale(0.9);
+  }
+}
+
+/* Cartas en rejilla, o en estante horizontal que se desliza (--fila): 2 por fila, 3 desde 30 rem y 5 desde 60, según el
+   ancho del .grid-host (o cualquier contenedor) que las lleve dentro. En el estante asoma la siguiente: se ve que sigue. */
+.cartas {
+  --_por-fila: 2;
+  --_hueco: var(--sp-10px);
+
+  display: grid;
+  grid-template-columns: repeat(var(--_por-fila), minmax(0, 1fr));
+  gap: var(--_hueco);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Cada celda estira su carta: todas las de una fila miden lo mismo y el pie queda abajo. */
+.cartas > * {
+  display: grid;
+  min-width: 0;
+}
+.cartas--fila {
+  grid-template-columns: none;
+  grid-auto-columns: calc((100% - var(--_hueco)) / 2.15);
+  grid-auto-flow: column;
+  padding-block: var(--sp-4px) var(--sp-12px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+@container (min-width: 30rem) {
+  .cartas {
+    --_por-fila: 3;
+    --_hueco: var(--sp-14px);
+  }
+  .cartas--fila {
+    grid-auto-columns: calc((100% - 2 * var(--_hueco)) / 3.15);
+  }
+}
+@container (min-width: 60rem) {
+  .cartas {
+    --_por-fila: 5;
+  }
+  .cartas--fila {
+    grid-auto-columns: calc((100% - 4 * var(--_hueco)) / 5);
+  }
+}
+.cartas--fila > * {
+  scroll-snap-align: start;
+}
+/* Arrastrar con el ratón (initEstantes): sin imán mientras se arrastra; al soltar, va a la carta más cercana. */
+.cartas--fila.es-arrastrable {
+  cursor: grab;
+}
+.cartas--fila.es-arrastrando {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.cartas--fila img {
+  -webkit-user-drag: none;
+}

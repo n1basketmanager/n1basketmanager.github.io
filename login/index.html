@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>N1 Basket Manager</title>
+    <script>try{if(localStorage.getItem('bd-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+    <link rel="icon" type="image/svg+xml" href="estilos/estrella.svg" />
+    <link rel="stylesheet" href="base/css/base-diseno.css" />
+    <link rel="stylesheet" href="base/css/marcas/tokens-manager.css" />
+    <link rel="stylesheet" href="estilos/app.css" />
+    <link rel="stylesheet" href="estilos/cartas.css" />
+    <link rel="stylesheet" href="estilos/cabecera.css" />
+    <link rel="stylesheet" href="acceso.css" />
+  </head>
+  <body class="app">
+    <main class="acceso acceso--pasos" data-url="https://ffbnstfegvcpwrtxnmbz.supabase.co" data-publica="sb_publishable_jOIzeoyQ4UgWRb0AqnavEw_lUmBsCE9" data-captcha="0x4AAAAAAHJRkG7_uB79Cw9F" data-google="781344723456-46mbll6hnuhluv9hp16g5k9t85jq47hs.apps.googleusercontent.com" data-destino="inicio" data-entrada="login">
+      <div class="acceso__caja stack">
+        <span class="app__estrella acceso__estrella"></span>
+        <h1 class="acceso__titulo" aria-label="N1 Basket Manager"><svg class="app__rotulo acceso__rotulo" viewBox="0 0 975.3 193.5" aria-hidden="true"><use href="estilos/rotulo.svg#dos" /></svg></h1>
+        <p class="acceso__invitacion" id="invitacion" role="status" hidden></p>
+        <p class="acceso__cargando" data-cargando role="status"><span class="spinner" aria-hidden="true"></span><span class="sr-only">Cargando</span></p>
+        <div class="stack" data-reintentar hidden>
+          <p class="field__error" id="error-inicio" role="alert"></p>
+          <button class="btn btn--primary btn--lg" type="button">Reintentar</button>
+        </div>
+        <div class="stack" data-no-puede hidden>
+          <p class="acceso__fuera" role="alert">Este navegador no puede abrir el juego. Ábrelo en Safari o Chrome.</p>
+          <button class="btn btn--primary btn--lg" type="button">Copiar enlace</button>
+        </div>
+        <p class="acceso__fuera" id="fuera" role="alert" hidden></p>
+        <form class="stack" data-paso="correo" novalidate hidden>
+          <h2 class="acceso__paso">Entrar</h2>
+          <div class="stack" id="con-google" hidden>
+            <div class="acceso__google" data-google-boton></div>
+            <p class="acceso__o">o</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="correo">Correo</label>
+            <input class="input" id="correo" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="error-correo" />
+            <p class="field__error" id="error-correo" role="alert" hidden></p>
+          </div>
+          <button class="btn btn--primary btn--lg" type="submit">Enviar código</button>
+          <a class="btn btn--soft btn--lg" href="signup/" data-otra>Crear cuenta</a>
+        </form>
+        <form class="stack" data-paso="codigo" novalidate hidden>
+          <div class="field">
+            <label class="field__label" for="codigo">Código</label>
+            <input class="input acceso__codigo" id="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="enviado error-codigo" />
+            <p class="field__error" id="error-codigo" role="alert" hidden></p>
+            <p class="field__hint acceso__enviado" id="enviado"></p>
+          </div>
+          <button class="btn btn--primary btn--lg" type="submit">Entrar</button>
+          <div class="acceso__otros">
+            <button class="btn btn--soft" type="button" data-otro>Enviar otro código</button>
+            <button class="btn btn--soft btn--lg" type="button" data-cambiar>Cambiar correo</button>
+          </div>
+        </form>
+        <form class="stack" data-paso="nombre" novalidate hidden>
+          <div class="field">
+            <label class="field__label" for="nombre">Nombre de usuario</label>
+            <input class="input" id="nombre" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" spellcheck="false" aria-describedby="error-nombre quien" />
+            <p class="field__error" id="error-nombre" role="alert" hidden></p>
+            <p class="field__hint" id="quien">Lo ven quienes comparten liga contigo</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="provincia">Provincia</label>
+            <span class="select-wrap"><select class="select" id="provincia" autocomplete="address-level1" aria-describedby="error-provincia"><option value="">Elige</option></select></span>
+            <p class="field__error" id="error-provincia" role="alert" hidden></p>
+          </div>
+          <fieldset class="field acceso__fecha" aria-describedby="error-nacimiento para-que">
+            <legend class="field__label">Fecha de nacimiento</legend>
+            <div class="acceso__fecha-partes">
+              <span class="select-wrap"><select class="select" id="nacimiento" autocomplete="bday-day" aria-label="Día" data-fecha><option value="">Día</option></select></span>
+              <span class="select-wrap"><select class="select" id="nacimiento-mes" autocomplete="bday-month" aria-label="Mes" data-fecha><option value="">Mes</option></select></span>
+              <span class="select-wrap"><select class="select" id="nacimiento-ano" autocomplete="bday-year" aria-label="Año" data-fecha><option value="">Año</option></select></span>
+            </div>
+            <p class="field__error" id="error-nacimiento" role="alert" hidden></p>
+            <p class="field__hint" id="para-que">No la guardamos</p>
+          </fieldset>
+          <button class="btn btn--primary btn--lg" type="submit">Continuar</button>
+          <button class="btn btn--soft btn--lg" type="button" data-cambiar>Cambiar correo</button>
+        </form>
+        <div id="captcha"></div>
+        <p class="acceso__legal"><a href="privacidad/">Privacidad</a></p>
+      </div>
+      <noscript><p>El juego necesita JavaScript.</p></noscript>
+    </main>
+    <script type="module" src="entrar.js"></script>
+  </body>
+</html>
